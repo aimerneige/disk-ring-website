@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3edf7" />
+    <meta name="description" content="DiscRing — private, in-browser circular photo ring collage maker for optical discs & Disc Image Studio." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>DiscRing</title>
+    <script>
+      // Prevent flash of wrong theme before React hydrates
+      try {
+        var m = JSON.parse(localStorage.getItem('discring:theme.mode') || '"system"');
+        var d = m === 'dark' || (m === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+        document.documentElement.style.background = d ? '#141218' : '#fef7ff';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

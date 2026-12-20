@@ -47,7 +47,7 @@ export function DiscPanel() {
                 <span className="disc-chip-title">{t(`disc.preset.${id}`)}</span>
                 {spec && (
                   <span className="disc-chip-spec t-mono">
-                    R {spec.innerMm}–{spec.outerMm} mm
+                    Ø{spec.diameterMm} · R {spec.innerMm}–{spec.outerMm} mm
                   </span>
                 )}
               </button>

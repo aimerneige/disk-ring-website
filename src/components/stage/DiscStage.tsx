@@ -281,14 +281,16 @@ export function DiscStage() {
         onChange={handleEmptyUpload}
       />
 
-      {/* Geometry badge */}
-      <div className="disc-spec-pill t-mono" aria-hidden="true">
-        <span className="spec-dot" />
-        <span>
-          {doc.disc.preset.toUpperCase()} · Ø{diameterMm}mm · R {innerMm}–{outerMm}mm ·{' '}
-          {doc.exportConfig.size}px
-        </span>
-      </div>
+      {/* Geometry badge (hidden while context pill is active to keep top edge uncluttered) */}
+      {(!selectedCard || spinning) && (
+        <div className="disc-spec-pill t-mono" aria-hidden="true">
+          <span className="spec-dot" />
+          <span>
+            {doc.disc.preset.toUpperCase()} · Ø{diameterMm}mm · R {innerMm}–{outerMm}mm ·{' '}
+            {doc.exportConfig.size}px
+          </span>
+        </div>
+      )}
 
       {/* Floating context bar when a card is selected */}
       {selectedCard && !spinning && (

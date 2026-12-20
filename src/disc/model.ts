@@ -147,7 +147,7 @@ export function createDefaultDocument(): DiscDocument {
     photos: [],
     layout: {
       preset: 'stacked',
-      cardScale: 0.37,
+      cardScale: 0.40,
       ringRadius: 0.69,
       startAngle: -90,
       aspect: '1:1',
@@ -205,7 +205,7 @@ export function applyLayoutPreset(doc: DiscDocument, preset: LayoutPresetId): Di
     case 'stacked':
       next.layout = {
         ...next.layout,
-        cardScale: 0.37,
+        cardScale: 0.40,
         ringRadius: 0.69,
         aspect: '1:1',
         orientation: 'tangent',

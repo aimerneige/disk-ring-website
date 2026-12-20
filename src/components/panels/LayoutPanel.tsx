@@ -103,7 +103,7 @@ export function LayoutPanel() {
           label={t('layout.cardScale')}
           value={Math.round(layout.cardScale * 100)}
           min={16}
-          max={58}
+          max={62}
           step={1}
           unit="%"
           onChange={(v) => setLayout({ cardScale: v / 100 })}
